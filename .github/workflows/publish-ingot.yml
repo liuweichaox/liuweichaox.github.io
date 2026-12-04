@@ -1,39 +1,33 @@
-name: Publish Ingot website
+name: Publish personal website
 on:
   push:
     branches: [main]
     paths:
+      - 'index.html'
+      - 'en/**'
+      - 'style.css'
       - '.github/workflows/publish-ingot.yml'
   workflow_dispatch:
-  schedule:
-    - cron: '23 3 * * *'
 permissions:
   contents: read
 concurrency:
-  group: ingot-user-pages
-  cancel-in-progress: false
+  group: personal-user-pages
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          repository: liuweichaox/Ingot
-          ref: main
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r website/requirements.txt
-      - run: python website/build.py --target combined
-      - name: Preserve legacy English entry point
+      - name: Prepare static site
         run: |
-          mkdir -p website/dist/pages/en
-          printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../"><title>Ingot</title></head><body><a href="../">Ingot home</a></body></html>' > website/dist/pages/en/index.html
-          git rev-parse HEAD > website/dist/pages/source-revision.txt
+          mkdir -p _site
+          cp index.html style.css _site/
+          cp -R en _site/en
+          cp .nojekyll _site/.nojekyll
+          cp README.md _site/README-source.txt
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: website/dist/pages
+          path: _site
   deploy:
     needs: build
     runs-on: ubuntu-latest
