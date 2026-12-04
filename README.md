@@ -1,9 +1,12 @@
-# Liuweichao — Personal Website
+# 刘伟超 · Liu Weichao — Personal Website
 
-Personal homepage source for [liuweichaox.github.io](https://liuweichaox.github.io/). Chinese homepage at `/`, English at `/en/`.
+Personal website source for [liuweichaox.github.io](https://liuweichaox.github.io/).
 
-The personal site is intentionally separate from the Ingot project website. Ingot's source, technical documentation and project site remain maintained in [liuweichaox/Ingot](https://github.com/liuweichaox/Ingot).
+- Chinese: `/`
+- English: `/en/`
 
-Design reference: the information architecture of popular open-source portfolio starters such as [Astrofy](https://github.com/manuelernestog/astrofy), adapted as a lightweight, framework-free static site. This repository does not copy Astrofy source code.
+Tagline: **探索未知，创造可能。** / **Exploring the unknown. Building what matters.**
 
-Deploy with GitHub Pages using the `Publish personal website` Actions workflow.
+This site introduces Liu Weichao, his areas of interest, public projects, and working principles. It is intentionally separate from the Ingot project website. Ingot's source, product website, and technical documentation are maintained in [liuweichaox/Ingot](https://github.com/liuweichaox/Ingot).
+
+The site is a lightweight, framework-free static website deployed with GitHub Pages Actions.
