@@ -1,0 +1,49 @@
+name: Publish Ingot website
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-ingot.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: ingot-user-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: liuweichaox/Ingot
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r website/requirements.txt
+      - run: python website/build.py --target combined
+      - name: Preserve legacy English entry point
+        run: |
+          mkdir -p website/dist/pages/en
+          printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../"><title>Ingot</title></head><body><a href="../">Ingot home</a></body></html>' > website/dist/pages/en/index.html
+          git rev-parse HEAD > website/dist/pages/source-revision.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist/pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
