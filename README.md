@@ -1,12 +1,14 @@
-# 刘伟超 · Liu Weichao — Personal Website
+# 刘伟超 · 个人网站
 
-Personal website source for [liuweichaox.github.io](https://liuweichaox.github.io/).
+[English](README.en.md)
 
-- Chinese: `/`
-- English: `/en/`
+个人网站 [liuweichaox.github.io](https://liuweichaox.github.io/) 的源码仓库。
 
-Tagline: **探索未知，创造可能。** / **Exploring the unknown. Building what matters.**
+- 简体中文（默认）：[首页](https://liuweichaox.github.io/)
+- English：[英文首页](https://liuweichaox.github.io/en/)
 
-This site introduces Liu Weichao, his areas of interest, public projects, and working principles. It is intentionally separate from the Ingot project website. Ingot's source, product website, and technical documentation are maintained in [liuweichaox/Ingot](https://github.com/liuweichaox/Ingot).
+**探索未知，创造可能。**
 
-The site is a lightweight, framework-free static website deployed with GitHub Pages Actions.
+本站介绍我的研究兴趣、公开项目与做事原则。个人网站与 Ingot 项目独立维护；Ingot 的源码、官网和技术文档均位于 [liuweichaox/Ingot](https://github.com/liuweichaox/Ingot)。
+
+网站采用轻量、无框架的静态网页架构，通过 GitHub Actions 部署至 GitHub Pages。
